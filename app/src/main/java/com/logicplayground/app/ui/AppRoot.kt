@@ -2,6 +2,7 @@ package com.logicplayground.app.ui
 
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
+import androidx.activity.compose.LocalActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -45,14 +45,14 @@ fun LogicPlaygroundAppRoot(container: AppContainer) {
     val isDark = settings.themeMode == ThemeMode.Dark
 
     // Ikon status bar dan navigation bar mengikuti tema aplikasi, bukan tema sistem.
-    val activity = LocalContext.current as ComponentActivity
+    val activity = LocalActivity.current as? ComponentActivity
     DisposableEffect(activity, isDark) {
         val barStyle = SystemBarStyle.auto(
             lightScrim = android.graphics.Color.TRANSPARENT,
             darkScrim = android.graphics.Color.TRANSPARENT,
             detectDarkMode = { isDark },
         )
-        activity.enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
+        activity?.enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
         onDispose { }
     }
 
